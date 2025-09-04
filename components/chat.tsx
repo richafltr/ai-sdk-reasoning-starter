@@ -80,7 +80,7 @@ export function Chat() {
 
           <div className="absolute bottom-2.5 left-2.5">
             <button
-              disabled={selectedModelId !== "sonnet-3.7"}
+              disabled={selectedModelId !== "sonnet-3.7" && selectedModelId !== "gpt-5"}
               className={cn(
                 "relative w-fit text-sm p-1.5 rounded-lg flex flex-row items-center gap-2 dark:hover:bg-zinc-600 hover:bg-zinc-200 cursor-pointer disabled:opacity-50",
                 {
@@ -110,7 +110,7 @@ export function Chat() {
                 className="absolute left-0 p-1 w-full opacity-0 cursor-pointer"
                 value={selectedModelId}
                 onChange={(event) => {
-                  if (event.target.value !== "sonnet-3.7") {
+                  if (event.target.value !== "sonnet-3.7" && event.target.value !== "gpt-5") {
                     setIsReasoningEnabled(true);
                   }
                   setSelectedModelId(event.target.value as modelID);
