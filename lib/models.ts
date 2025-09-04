@@ -1,6 +1,8 @@
 import { anthropic } from "@ai-sdk/anthropic";
 import { fireworks } from "@ai-sdk/fireworks";
+import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
+import { openai } from "@ai-sdk/openai";
 import {
   customProvider,
   extractReasoningMiddleware,
@@ -23,6 +25,8 @@ export const myProvider = customProvider({
       }),
       model: groq("deepseek-r1-distill-llama-70b"),
     }),
+    "gemini-2.5-pro": google("gemini-2.5-pro"),
+    "gpt-5": openai("gpt-5"),
   },
 });
 
@@ -32,4 +36,6 @@ export const models: Record<modelID, string> = {
   "sonnet-3.7": "Claude Sonnet 3.7",
   "deepseek-r1": "DeepSeek-R1",
   "deepseek-r1-distill-llama-70b": "DeepSeek-R1 Llama 70B",
+  "gemini-2.5-pro": "Gemini 2.5 Pro",
+  "gpt-5": "GPT-5",
 };

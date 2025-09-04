@@ -18,6 +18,10 @@ export async function POST(request: NextRequest) {
       ? "You are DeepSeek-R1, a reasoning model created by DeepSeek. You are NOT Claude or any other model. When asked about your identity, always say you are DeepSeek-R1."
       : selectedModelId === "deepseek-r1-distill-llama-70b"
       ? "You are DeepSeek-R1 Llama 70B, a reasoning model created by DeepSeek. You are NOT Claude or any other model. When asked about your identity, always say you are DeepSeek-R1 Llama 70B."
+      : selectedModelId === "gemini-2.5-pro"
+      ? "You are Gemini 2.5 Pro, an AI model created by Google. When asked about your identity, always say you are Gemini 2.5 Pro."
+      : selectedModelId === "gpt-5"
+      ? "You are GPT-5, an AI model created by OpenAI. When asked about your identity, always say you are GPT-5."
       : "You are Claude, an AI assistant created by Anthropic.",
     providerOptions:
       selectedModelId === "sonnet-3.7"
@@ -26,6 +30,14 @@ export async function POST(request: NextRequest) {
               thinking: isReasoningEnabled
                 ? { type: "enabled", budgetTokens: 12000 }
                 : { type: "disabled", budgetTokens: 12000 },
+            },
+          }
+        : selectedModelId === "gpt-5"
+        ? {
+            openai: {
+              reasoning: isReasoningEnabled
+                ? { enabled: true }
+                : { enabled: false },
             },
           }
         : {},

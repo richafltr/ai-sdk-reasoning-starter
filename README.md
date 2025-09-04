@@ -22,7 +22,7 @@
 - [AI SDK](https://sdk.vercel.ai/docs)
   - Unified API for generating text, structured objects, and tool calls with LLMs
   - Hooks for building dynamic chat and generative user interfaces
-  - Supports Anthropic (default), OpenAI, xAI, Deepseek and other model providers
+  - Supports Anthropic (default), OpenAI (GPT-5), Google (Gemini 2.5 Pro), Deepseek, Fireworks, Groq and other model providers
 - [shadcn/ui](https://ui.shadcn.com)
   - Styling with [Tailwind CSS](https://tailwindcss.com)
   - Component primitives from [Radix UI](https://radix-ui.com) for accessibility and flexibility
@@ -31,7 +31,7 @@
 
 You can deploy your own version of the Next.js AI Chatbot to Vercel with one click:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fai-sdk-preview-reasoning%2Ftree%2Fmain&env=ANTHROPIC_API_KEY,FIREWORKS_API_KEY,GROQ_API_KEY&envDescription=Anthropic%20API%20key&envLink=https%3A%2F%2Fconsole.anthropic.com%2F)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fai-sdk-preview-reasoning%2Ftree%2Fmain&env=ANTHROPIC_API_KEY,FIREWORKS_API_KEY,GROQ_API_KEY,GOOGLE_GENERATIVE_AI_API_KEY,OPENAI_API_KEY&envDescription=API%20keys%20for%20AI%20providers&envLink=https%3A%2F%2Fconsole.anthropic.com%2F)
 
 ## Running locally
 
