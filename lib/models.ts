@@ -8,6 +8,7 @@ import {
   extractReasoningMiddleware,
   wrapLanguageModel,
 } from "ai";
+import { gradientLanguageModels, gradientModels, type GradientModelID } from "./gradient-provider";
 
 // custom provider with different model settings:
 export const myProvider = customProvider({
@@ -25,12 +26,19 @@ export const myProvider = customProvider({
       }),
       model: groq("deepseek-r1-distill-llama-70b"),
     }),
-    "gemini-2.5-pro": google("gemini-2.5-pro"),
+    "gemini-2.5-pro": wrapLanguageModel({
+      middleware: extractReasoningMiddleware({
+        tagName: "reasoning",
+      }),
+      model: google("gemini-2.5-pro"),
+    }),
     "gpt-5": openai("gpt-5"),
+    // Gradient models
+    ...gradientLanguageModels,
   },
 });
 
-export type modelID = Parameters<(typeof myProvider)["languageModel"]>["0"];
+export type modelID = Parameters<(typeof myProvider)["languageModel"]>["0"] | GradientModelID;
 
 export const models: Record<modelID, string> = {
   "sonnet-3.7": "Claude Sonnet 3.7",
@@ -38,4 +46,5 @@ export const models: Record<modelID, string> = {
   "deepseek-r1-distill-llama-70b": "DeepSeek-R1 Llama 70B",
   "gemini-2.5-pro": "Gemini 2.5 Pro",
   "gpt-5": "GPT-5",
+  ...gradientModels,
 };
